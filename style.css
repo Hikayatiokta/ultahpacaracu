@@ -1,0 +1,341 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#dbeafe;
+    overflow:hidden;
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* LOVE BACKGROUND */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    pointer-events:none;
+}
+
+body{
+    position:relative;
+    z-index:0;
+}
+
+.card,
+.full-screen,
+.top-title,
+.split-layout,
+.nav-btns,
+#musicToggle{
+    position:relative;
+    z-index:2;
+}
+
+/* CARD PIN */
+.card{
+    position:relative;
+    background:white;
+    border-radius:20px;
+    width:400px;
+    padding:30px;
+    z-index:2;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+.content{
+    text-align:center;
+}
+
+h1{
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+/* PIN */
+.pin-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:20px 0;
+}
+
+.pin-box input{
+    width:50px;
+    height:60px;
+    text-align:center;
+    font-size:24px;
+    border:2px solid #2563eb;
+    border-radius:10px;
+}
+
+.keyboard .row{
+    display:flex;
+    justify-content:center;
+}
+
+button{
+    padding:12px 20px;
+    margin:5px;
+    border:none;
+    border-radius:30px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+    margin-top:10px;
+}
+
+.clue{
+    margin-top:10px;
+}
+
+/* SLIDE */
+.slide{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.slide.active{
+    display:flex;
+}
+
+/* TITLE */
+.top-title{
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.top-title h1{
+    font-size:52px;
+    color:#2563eb;
+}
+
+/* LAYOUT */
+.split-layout{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:100px;
+    margin-top:60px;
+    padding:0 80px;
+}
+
+.photo-side img{
+    width:280px;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.text-side{
+    max-width:500px;
+    margin-left:30px;
+}
+
+.text-side h1{
+    font-size:40px;
+    color:#2563eb;
+}
+
+.text-side p{
+    font-size:18px;
+    line-height:1.8;
+    color:#333;
+}
+
+/* TEXT KHUSUS KECIL */
+.small-text h1{
+    font-size:32px;
+}
+
+.small-text p{
+    font-size:16px;
+    line-height:1.7;
+}
+
+#slide5 .text-side{
+    max-width:550px;
+    margin-left:50px;
+}
+
+/* NAV BUTTON */
+.nav-btns{
+    position:fixed;
+    bottom:80px;
+    width:100%;
+    display:none;
+    justify-content:center;
+    gap:20px;
+    z-index:3;
+}
+
+/* MUSIC */
+#musicToggle{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:3;
+}
+
+/* VIDEO */
+.video-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+.video-container video{
+    width:700px;
+    max-width:90vw;
+    max-height:80vh;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    object-fit:cover;
+}
+
+/* ========================= */
+/* RESPONSIVE MOBILE */
+/* ========================= */
+@media (max-width:768px){
+
+    body{
+        overflow:auto;
+    }
+
+    /* PIN CARD */
+    .card{
+        width:90%;
+        padding:20px;
+        border-radius:18px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .pin-box input{
+        width:45px;
+        height:55px;
+        font-size:20px;
+    }
+
+    button{
+        padding:10px 16px;
+        font-size:14px;
+    }
+
+    /* SLIDE */
+    .slide{
+        padding:20px;
+        padding-bottom:170px;
+        min-height:100vh;
+        height:auto;
+    }
+
+    /* TITLE */
+    .top-title{
+        margin-bottom:20px;
+    }
+
+    .top-title h1{
+        font-size:30px;
+        line-height:1.3;
+    }
+
+    /* MOBILE LAYOUT */
+    .split-layout{
+        flex-direction:column;
+        gap:25px;
+        margin-top:20px;
+        padding:0 20px;
+    }
+
+    /* IMAGE */
+    .photo-side img{
+        width:220px;
+        height:280px;
+    }
+
+    /* TEXT */
+    .text-side{
+        max-width:100%;
+        margin-left:0;
+        text-align:center;
+    }
+
+    .text-side h1{
+        font-size:26px;
+    }
+
+    .text-side p{
+        font-size:15px;
+        line-height:1.7;
+    }
+
+    .small-text p{
+        font-size:14px;
+        line-height:1.6;
+    }
+
+    #slide5 .text-side{
+        max-width:100%;
+        margin-left:0;
+    }
+
+    /* VIDEO */
+    .video-container video{
+        width:95%;
+        max-height:60vh;
+    }
+
+    /* NAV BUTTON */
+    .nav-btns{
+        bottom:90px;
+        gap:12px;
+        flex-wrap:wrap;
+    }
+
+    .nav-btns button{
+        font-size:13px;
+        padding:10px 14px;
+    }
+
+    /* MUSIC BUTTON */
+    #musicToggle{
+        bottom:20px;
+        font-size:13px;
+        padding:10px 15px;
+    }
+
+    /* GIF / IMAGE CONTENT */
+    .content img{
+        width:220px;
+        max-width:80%;
+        height:auto;
+    }
+
+    /* LONG TEXT SCROLL */
+    #slide5{
+        overflow-y:auto;
+    }
+}

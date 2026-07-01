@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- CARD PIN -->
+<div class="card" id="pinCard">
+    <div class="content">
+        <h1>Masukkan PIN 🎂</h1>
+
+        <div class="pin-box">
+            <input type="password" maxlength="1" onkeydown="return false;">
+            <input type="password" maxlength="1" onkeydown="return false;">
+            <input type="password" maxlength="1" onkeydown="return false;">
+            <input type="password" maxlength="1" onkeydown="return false;">
+        </div>
+
+        <div class="keyboard">
+            <div class="row">
+                <button onclick="pressNum(1)">1</button>
+                <button onclick="pressNum(2)">2</button>
+                <button onclick="pressNum(3)">3</button>
+            </div>
+            <div class="row">
+                <button onclick="pressNum(4)">4</button>
+                <button onclick="pressNum(5)">5</button>
+                <button onclick="pressNum(6)">6</button>
+            </div>
+            <div class="row">
+                <button onclick="pressNum(7)">7</button>
+                <button onclick="pressNum(8)">8</button>
+                <button onclick="pressNum(9)">9</button>
+            </div>
+            <div class="row">
+                <button onclick="deleteNum()">⌫</button>
+                <button onclick="pressNum(0)">0</button>
+                <button onclick="checkPin()">✔</button>
+            </div>
+        </div>
+
+        <div class="error" id="errorMsg"></div>
+        <p class="clue">* Clue: tahun lahirmu</p>
+    </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <div class="top-title">
+        <h1>happy birthday sayangkuuu 💙 </h1>
+    </div>
+
+    <div class="split-layout">
+        <div class="photo-side">
+            <img src="birthday.gif" alt="Birthday">
+        </div>
+
+        <div class="text-side">
+            <p>
+                Selamat ulang tahun untuk orang yang sangat berarti buat aku. Hari ini adalah hari spesial karena seseorang yang aku sayang dilahirkan ke dunia. 
+                Semoga bertambahnya usia membawa lebih banyak kebahagiaan, pelajaran baik, dan kesuksesan buat kamu. Terima kasih untuk semua waktu, perhatian, dan cinta yang kamu kasih. 
+                Aku harap di setiap langkah kamu ke depan, aku masih bisa jadi bagian dari cerita hidup kamu.
+
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3 -->
+  <div class="slide" id="slide3">
+    <div class="content">
+      <h1>CIEE KEPOO</h1>
+      <img src="hope.gif" alt="CIEE KEPOO">
+    </div>
+  </div>
+
+<!-- Slide 4 -->
+  <div class="slide" id="slide4">
+    <div class="content">
+      <h1>HAHAHHAHA MAU NGAPAIN SII, GADA APA APA KOO</h1>
+      <img src="thanks.gif" alt="CIEE KEPOO">
+    </div>
+  </div>
+
+<!-- Slide 5 -->
+<div class="slide" id="slide5">
+    <div class="split-layout">
+        <div class="photo-side">
+            <img src="pacal.jpeg">
+        </div>
+
+        <div class="text-side small-text">
+            <p>
+                Aku cuma mau bilang terima kasih karena kamu sudah bertahan sejauh ini dan berhasil melewati banyak hal yang mungkin nggak semua orang tahu. Aku tahu hidup nggak selalu berjalan sesuai yang kita mau, pasti ada capeknya, ada sedihnya, ada kecewanya. Tapi sampai hari ini kamu masih bisa berdiri, masih berusaha, dan itu adalah hal yang sangat aku banggakan dari kamu.
+
+Aku bersyukur banget bisa kenal kamu dan punya kesempatan untuk ada di hidup kamu. Buat aku, kamu adalah seseorang yang berarti, seseorang yang selalu punya tempat khusus di hati aku. Terima kasih untuk semua perhatian, waktu, usaha, dan semua hal kecil yang mungkin kadang nggak kamu sadar, tapi sangat berarti buat aku.
+
+Aku harap ke depannya langkah kamu selalu dipenuhi hal-hal baik, apa pun yang kamu perjuangkan bisa tercapai, dan semua beban yang kamu rasakan perlahan bisa jadi lebih ringan. Kalau nanti ada hari-hari yang berat, aku harap kamu ingat kalau kamu nggak sendiri, karena aku akan selalu ada buat dengerin, nemenin, dan dukung kamu sebisa aku.
+
+Tetap jadi diri kamu yang kuat, baik, dan tulus seperti sekarang. Aku bangga sama semua proses yang kamu jalani, dan aku bangga punya kamu di hidup aku.
+
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide" id="slide6">
+    <div class="video-container">
+        <video id="lastVideo" controls muted>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div class="nav-btns">
+    <button id="prevBtn" onclick="prevSlide()">⬅ Kembali</button>
+    <button id="nextBtn" onclick="nextSlide()">Lanjut ➡</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">▶ Play Musik</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
